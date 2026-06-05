@@ -1,0 +1,2918 @@
+basePath: /api
+definitions:
+  AuditLogListResponse:
+    properties:
+      logs:
+        items:
+          $ref: '#/definitions/AuditLogResponse'
+        type: array
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+    required:
+    - logs
+    - page
+    - page_size
+    - total
+    type: object
+  AuditLogResponse:
+    properties:
+      action:
+        type: string
+      details:
+        type: string
+      entity_id:
+        type: integer
+      entity_type:
+        type: string
+      id:
+        type: integer
+      log_image:
+        type: string
+      performed_by:
+        $ref: '#/definitions/UserShort'
+      severity:
+        type: string
+      timestamp:
+        type: string
+    required:
+    - action
+    - entity_type
+    - id
+    - severity
+    - timestamp
+    type: object
+  CreateUserRequest:
+    properties:
+      comment:
+        type: string
+      full_name:
+        type: string
+      role_id:
+        type: integer
+      username:
+        type: string
+    required:
+    - full_name
+    - role_id
+    - username
+    type: object
+  ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  MoexCoverageResponse:
+    properties:
+      dataset:
+        type: string
+      entityKey:
+        type: string
+      fromDate:
+        type: string
+      isComplete:
+        type: boolean
+      toDate:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  MoexIndex:
+    properties:
+      annualHigh:
+        type: number
+      annualLow:
+        type: number
+      boardId:
+        type: string
+      calcMode:
+        type: string
+      currency:
+        type: string
+      decimals:
+        type: integer
+      hasComposition:
+        type: boolean
+      lastActiveDate:
+        type: string
+      name:
+        type: string
+      secid:
+        type: string
+      shortName:
+        type: string
+    type: object
+  MoexIndexCollection:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      securityGroupId:
+        type: integer
+      title:
+        type: string
+    type: object
+  MoexIndexCompositionEntry:
+    properties:
+      indexId:
+        type: string
+      secId:
+        type: string
+      shortName:
+        type: string
+      ticker:
+        type: string
+      tradeDate:
+        type: string
+      tradeSessionDate:
+        type: string
+      weight:
+        type: number
+    type: object
+  MoexIndexHistoryPoint:
+    properties:
+      close:
+        type: number
+      high:
+        type: number
+      low:
+        type: number
+      open:
+        type: number
+      tradeDate:
+        type: string
+    type: object
+  MoexIndexTickerAnalyticsPoint:
+    properties:
+      tradeDate:
+        type: string
+      weight:
+        type: number
+    type: object
+  MoexIndexesOverviewResponse:
+    properties:
+      collections:
+        items:
+          $ref: '#/definitions/MoexIndexCollection'
+        type: array
+      indexes:
+        items:
+          $ref: '#/definitions/MoexIndex'
+        type: array
+      memberships:
+        additionalProperties:
+          items:
+            type: string
+          type: array
+        type: object
+    type: object
+  MoexSyncRunResponse:
+    properties:
+      dataset:
+        type: string
+      details:
+        type: string
+      entityKey:
+        type: string
+      errorText:
+        type: string
+      fetchedRows:
+        type: integer
+      finishedAt:
+        type: string
+      runId:
+        type: string
+      startedAt:
+        type: string
+      status:
+        type: string
+      upsertedRows:
+        type: integer
+      workflowId:
+        type: string
+      workflowRunId:
+        type: string
+    type: object
+  MoexSyncStateResponse:
+    properties:
+      checkedThroughDate:
+        type: string
+      dataset:
+        type: string
+      entityKey:
+        type: string
+      immutableBeforeDate:
+        type: string
+      lastAttemptAt:
+        type: string
+      lastError:
+        type: string
+      lastSuccessAt:
+        type: string
+      mutableSinceDate:
+        type: string
+      retryCount:
+        type: integer
+      status:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  Permission:
+    properties:
+      act:
+        type: string
+      obj:
+        type: string
+    required:
+    - act
+    - obj
+    type: object
+  PermissionsResponse:
+    properties:
+      permissions:
+        items:
+          $ref: '#/definitions/Permission'
+        type: array
+      user:
+        $ref: '#/definitions/UserResponse'
+    required:
+    - permissions
+    - user
+    type: object
+  PortfolioActionRequest:
+    properties:
+      payload:
+        additionalProperties: true
+        type: object
+    type: object
+  PortfolioActionResponse:
+    properties:
+      action:
+        type: string
+      result:
+        additionalProperties: true
+        type: object
+    type: object
+  PortfolioCapabilities:
+    properties:
+      actions:
+        items:
+          $ref: '#/definitions/PortfolioProviderAction'
+        type: array
+    type: object
+  PortfolioCompositionEntry:
+    properties:
+      currency:
+        type: string
+      current_price:
+        type: number
+      current_value:
+        type: number
+      instrument_id:
+        type: string
+      name:
+        type: string
+      quantity:
+        type: number
+      ticker:
+        type: string
+      trade_date:
+        type: string
+      weight:
+        type: number
+    type: object
+  PortfolioCompositionSeriesPoint:
+    properties:
+      trade_date:
+        type: string
+      weight:
+        type: number
+    type: object
+  PortfolioHistoryPoint:
+    properties:
+      currency:
+        type: string
+      total_amount_portfolio:
+        type: number
+      trade_date:
+        type: string
+    type: object
+  PortfolioOperationHistoryItem:
+    properties:
+      commission:
+        type: number
+      commission_currency:
+        type: string
+      cursor:
+        type: string
+      date:
+        type: string
+      description:
+        type: string
+      figi:
+        type: string
+      id:
+        type: string
+      instrument_id:
+        type: string
+      instrument_type:
+        type: string
+      name:
+        type: string
+      parent_operation_id:
+        type: string
+      payment:
+        type: number
+      payment_currency:
+        type: string
+      price:
+        type: number
+      price_currency:
+        type: string
+      quantity:
+        type: integer
+      quantity_done:
+        type: integer
+      quantity_rest:
+        type: integer
+      state:
+        type: string
+      type:
+        type: string
+    type: object
+  PortfolioOperationsHistoryResponse:
+    properties:
+      has_next:
+        type: boolean
+      items:
+        items:
+          $ref: '#/definitions/PortfolioOperationHistoryItem'
+        type: array
+      next_cursor:
+        type: string
+      portfolio_id:
+        type: integer
+      provider:
+        type: string
+    type: object
+  PortfolioProfile:
+    properties:
+      capabilities:
+        $ref: '#/definitions/PortfolioCapabilities'
+      config:
+        additionalProperties: true
+        type: object
+      created_at:
+        type: string
+      id:
+        type: integer
+      is_default:
+        type: boolean
+      name:
+        type: string
+      provider:
+        type: string
+      replication:
+        $ref: '#/definitions/PortfolioReplicationConfig'
+      updated_at:
+        type: string
+    type: object
+  PortfolioProfileCreateRequest:
+    properties:
+      config:
+        additionalProperties: true
+        type: object
+      is_default:
+        type: boolean
+      name:
+        type: string
+      provider:
+        type: string
+      secret:
+        additionalProperties: true
+        type: object
+    required:
+    - name
+    - provider
+    type: object
+  PortfolioProfilePatchRequest:
+    properties:
+      config:
+        additionalProperties: true
+        type: object
+      is_default:
+        type: boolean
+      name:
+        type: string
+      secret:
+        additionalProperties: true
+        type: object
+    type: object
+  PortfolioProviderAction:
+    properties:
+      id:
+        type: string
+      label:
+        type: string
+    type: object
+  PortfolioRebalanceBenchmarkConstituent:
+    properties:
+      instrument_id:
+        type: string
+      target_weight:
+        type: number
+      ticker:
+        type: string
+    type: object
+  PortfolioRebalanceCreateRequest:
+    properties:
+      as_of_date:
+        type: string
+      confirmation_required:
+        type: boolean
+      execution_mode:
+        type: string
+      planning_params:
+        additionalProperties: true
+        type: object
+    type: object
+  PortfolioRebalanceDetailResponse:
+    properties:
+      input:
+        $ref: '#/definitions/PortfolioRebalanceInput'
+      output:
+        $ref: '#/definitions/PortfolioRebalanceOutput'
+      run:
+        $ref: '#/definitions/PortfolioRebalanceRun'
+      summary:
+        $ref: '#/definitions/PortfolioRebalanceSummary'
+      transactions:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceTransaction'
+        type: array
+    type: object
+  PortfolioRebalanceHolding:
+    properties:
+      current_quantity:
+        type: number
+      instrument_id:
+        type: string
+      ticker:
+        type: string
+    type: object
+  PortfolioRebalanceInput:
+    properties:
+      as_of_at:
+        type: string
+      benchmark:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceBenchmarkConstituent'
+        type: array
+      holdings:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceHolding'
+        type: array
+      instruments:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceInstrumentInfo'
+        type: array
+      investable_capital:
+        type: number
+      mode_key:
+        type: string
+      mode_params:
+        additionalProperties: true
+        type: object
+      money:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceMoney'
+        type: array
+      params:
+        $ref: '#/definitions/PortfolioRebalancePlanningParams'
+    type: object
+  PortfolioRebalanceInstrumentInfo:
+    properties:
+      as_of_at:
+        type: string
+      currency:
+        type: string
+      instrument_id:
+        type: string
+      lot_size:
+        type: integer
+      price:
+        type: number
+      source:
+        type: string
+      ticker:
+        type: string
+    type: object
+  PortfolioRebalanceItem:
+    properties:
+      current_quantity:
+        type: number
+      current_weight:
+        type: number
+      delta_quantity:
+        type: number
+      ideal_weight:
+        type: number
+      instrument_id:
+        type: string
+      metadata:
+        additionalProperties: true
+        type: object
+      planned_amount:
+        type: number
+      reference_price:
+        type: number
+      side:
+        type: string
+      status:
+        type: string
+      target_quantity:
+        type: number
+      target_weight:
+        type: number
+      ticker:
+        type: string
+    type: object
+  PortfolioRebalanceMoney:
+    properties:
+      available:
+        type: number
+      blocked:
+        type: number
+      currency:
+        type: string
+    type: object
+  PortfolioRebalanceOutput:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceItem'
+        type: array
+      money:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceMoney'
+        type: array
+      warnings:
+        items:
+          type: string
+        type: array
+    type: object
+  PortfolioRebalancePlanningParams:
+    properties:
+      quantity_precision:
+        type: integer
+    type: object
+  PortfolioRebalanceRun:
+    properties:
+      as_of_date:
+        type: string
+      benchmark_secid:
+        type: string
+      confirmation_required:
+        type: boolean
+      created_at:
+        type: string
+      ended_at:
+        type: string
+      execution_mode:
+        type: string
+      id:
+        type: integer
+      mode_key:
+        type: string
+      mode_params:
+        additionalProperties: true
+        type: object
+      planning_params:
+        additionalProperties: true
+        type: object
+      portfolio_id:
+        type: integer
+      provider:
+        type: string
+      run_index:
+        type: integer
+      started_at:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  PortfolioRebalanceScheduleConfigResponse:
+    properties:
+      business_day_adjustment:
+        type: string
+      dtstart:
+        description: RFC3339 datetime
+        type: string
+      is_enabled:
+        type: boolean
+      last_error:
+        type: string
+      last_run_at:
+        type: string
+      last_run_id:
+        type: integer
+      next_run_at:
+        type: string
+      rrule:
+        description: RFC5545 RRULE (without DTSTART)
+        type: string
+      updated_at:
+        type: string
+    type: object
+  PortfolioRebalanceScheduleConfigUpsertRequest:
+    properties:
+      business_day_adjustment:
+        type: string
+      dtstart:
+        description: RFC3339 datetime
+        type: string
+      is_enabled:
+        type: boolean
+      rrule:
+        description: RFC5545 RRULE (without DTSTART)
+        type: string
+    required:
+    - dtstart
+    - rrule
+    type: object
+  PortfolioRebalanceSchedulePreviewCalendar:
+    properties:
+      date:
+        description: YYYY-MM-DD
+        type: string
+      day_code:
+        description: 'isdayoff code: 0|1|2|4|8'
+        type: string
+      day_type:
+        description: workday|non_working_day|shortened_workday|special_workday|public_holiday
+        type: string
+      is_work_day:
+        description: nil when date has no resolved status
+        type: boolean
+      source:
+        description: isdayoff
+        type: string
+      start_time:
+        description: trading window start (HH:mm)
+        type: string
+      stop_time:
+        description: trading window stop (HH:mm)
+        type: string
+    type: object
+  PortfolioRebalanceSchedulePreviewRequest:
+    properties:
+      business_day_adjustment:
+        type: string
+      dtstart:
+        description: RFC3339 datetime
+        type: string
+      from:
+        description: optional lower bound (default now)
+        type: string
+      limit:
+        description: optional max event count
+        type: integer
+      rrule:
+        description: RFC5545 RRULE (without DTSTART)
+        type: string
+      to:
+        description: optional upper bound
+        type: string
+    required:
+    - dtstart
+    - rrule
+    type: object
+  PortfolioRebalanceSchedulePreviewResponse:
+    properties:
+      calendar:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceSchedulePreviewCalendar'
+        type: array
+      events:
+        description: RFC3339 datetimes
+        items:
+          type: string
+        type: array
+    type: object
+  PortfolioRebalanceStatusItem:
+    properties:
+      current_quantity:
+        type: number
+      delta_quantity:
+        type: number
+      id:
+        type: integer
+      instrument_id:
+        type: string
+      last_action_id:
+        type: string
+      last_error:
+        type: string
+      last_event_at:
+        type: string
+      planned_amount:
+        type: number
+      provider_operation_id:
+        type: string
+      reference_price:
+        type: number
+      side:
+        type: string
+      status:
+        type: string
+      target_quantity:
+        type: number
+      ticker:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  PortfolioRebalanceStatusLink:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      metadata:
+        additionalProperties: true
+        type: object
+      provider_operation_cursor:
+        type: string
+      provider_operation_id:
+        type: string
+      rebalance_item_id:
+        type: integer
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  PortfolioRebalanceStatusProgress:
+    properties:
+      actionable_items:
+        type: integer
+      completed_items:
+        type: integer
+      completion_percent:
+        type: number
+      executing_items:
+        type: integer
+      failed_items:
+        type: integer
+      is_terminal:
+        type: boolean
+      last_event_at:
+        type: string
+      pending_items:
+        type: integer
+      stage_code:
+        type: string
+      stage_index:
+        type: integer
+      stage_message:
+        type: string
+      stage_total:
+        type: integer
+      total_items:
+        type: integer
+      unresolved_items:
+        type: integer
+    type: object
+  PortfolioRebalanceStatusResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceStatusItem'
+        type: array
+      links:
+        items:
+          $ref: '#/definitions/PortfolioRebalanceStatusLink'
+        type: array
+      progress:
+        $ref: '#/definitions/PortfolioRebalanceStatusProgress'
+      run:
+        $ref: '#/definitions/PortfolioRebalanceRun'
+    type: object
+  PortfolioRebalanceSummary:
+    properties:
+      actionable_items:
+        type: integer
+      estimated_turnover_abs:
+        type: number
+      filtered_zero_delta:
+        type: integer
+      investable_capital:
+        type: number
+      items_total:
+        type: integer
+      unresolved_items:
+        type: integer
+    type: object
+  PortfolioRebalanceTransaction:
+    properties:
+      amount:
+        type: number
+      currency:
+        type: string
+      instrument_id:
+        type: string
+      lot_size:
+        type: integer
+      price:
+        type: number
+      quantity:
+        type: number
+      sequence:
+        type: integer
+      side:
+        type: string
+      ticker:
+        type: string
+    type: object
+  PortfolioReplicationConfig:
+    properties:
+      benchmark_secid:
+        type: string
+      is_enabled:
+        type: boolean
+      mode_key:
+        type: string
+      mode_params:
+        additionalProperties: true
+        type: object
+      updated_at:
+        type: string
+    type: object
+  PortfolioReplicationConfigUpsertRequest:
+    properties:
+      benchmark_secid:
+        type: string
+      is_enabled:
+        type: boolean
+      mode_key:
+        type: string
+      mode_params:
+        additionalProperties: true
+        type: object
+    type: object
+  PortfolioSummaryMoneyBalance:
+    properties:
+      available:
+        type: number
+      blocked:
+        type: number
+      currency:
+        type: string
+      withdraw_available:
+        type: number
+      withdraw_blocked:
+        type: number
+    type: object
+  PortfolioSummaryPosition:
+    properties:
+      currency:
+        type: string
+      current_price:
+        type: number
+      current_value:
+        type: number
+      expected_yield:
+        type: number
+      instrument_id:
+        type: string
+      instrument_type:
+        type: string
+      name:
+        type: string
+      quantity:
+        type: number
+      ticker:
+        type: string
+    type: object
+  PortfolioSummaryResponse:
+    properties:
+      capabilities:
+        $ref: '#/definitions/PortfolioCapabilities'
+      daily_yield:
+        type: number
+      daily_yield_relative:
+        type: number
+      money:
+        items:
+          $ref: '#/definitions/PortfolioSummaryMoneyBalance'
+        type: array
+      name:
+        type: string
+      portfolio_id:
+        type: integer
+      positions:
+        items:
+          $ref: '#/definitions/PortfolioSummaryPosition'
+        type: array
+      provider:
+        type: string
+      replication:
+        $ref: '#/definitions/PortfolioReplicationConfig'
+      total_amount_currency:
+        type: string
+      total_amount_portfolio:
+        type: number
+    type: object
+  TBankAccount:
+    properties:
+      access_level:
+        type: string
+      closed_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      opened_at:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+    type: object
+  TBankConnectRequest:
+    properties:
+      default_account_id:
+        type: string
+      environment:
+        enum:
+        - sandbox
+        - production
+        type: string
+      token:
+        type: string
+    required:
+    - environment
+    - token
+    type: object
+  TBankConnectionStatusResponse:
+    properties:
+      accounts:
+        items:
+          $ref: '#/definitions/TBankAccount'
+        type: array
+      connected:
+        type: boolean
+      connection_error:
+        type: string
+      default_account_id:
+        type: string
+      environment:
+        type: string
+      token_masked:
+        type: string
+    type: object
+  TBankInstrumentLookupItem:
+    properties:
+      api_trade_available:
+        type: boolean
+      class_code:
+        type: string
+      figi:
+        type: string
+      for_iis:
+        type: boolean
+      for_qual_investor:
+        type: boolean
+      instrument_id:
+        type: string
+      instrument_type:
+        type: string
+      isin:
+        type: string
+      lot:
+        type: integer
+      name:
+        type: string
+      position_uid:
+        type: string
+      ticker:
+        type: string
+      uid:
+        type: string
+    type: object
+  TBankInstrumentLookupResponse:
+    properties:
+      class_code:
+        type: string
+      instruments:
+        items:
+          $ref: '#/definitions/TBankInstrumentLookupItem'
+        type: array
+      query:
+        type: string
+    type: object
+  TBankSetDefaultAccountRequest:
+    properties:
+      account_id:
+        type: string
+    required:
+    - account_id
+    type: object
+  TelegramConnectResponse:
+    properties:
+      connect_url:
+        type: string
+      expires_at:
+        type: string
+    type: object
+  TelegramPatchRequest:
+    properties:
+      login_2fa_enabled:
+        type: boolean
+    type: object
+  TelegramStatusResponse:
+    properties:
+      bot_username:
+        type: string
+      connected:
+        type: boolean
+      login_2fa_enabled:
+        type: boolean
+      telegram_username:
+        type: string
+    type: object
+  UpdateUserRequest:
+    properties:
+      comment:
+        type: string
+      full_name:
+        type: string
+      role_id:
+        type: integer
+    type: object
+  UserListResponse:
+    properties:
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total:
+        type: integer
+      users:
+        items:
+          $ref: '#/definitions/UserResponse'
+        type: array
+    type: object
+  UserResponse:
+    properties:
+      blocked_at:
+        type: string
+      comment:
+        type: string
+      created_at:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: integer
+      is_blocked:
+        type: boolean
+      last_active:
+        type: string
+      role_id:
+        type: integer
+      role_key:
+        type: string
+      username:
+        type: string
+    required:
+    - blocked_at
+    - comment
+    - created_at
+    - full_name
+    - id
+    - is_blocked
+    - last_active
+    - role_id
+    - role_key
+    - username
+    type: object
+  UserSettingsPatchRequest:
+    properties:
+      favorites:
+        items:
+          type: string
+        type: array
+      values:
+        additionalProperties:
+          type: string
+        type: object
+    type: object
+  UserSettingsResponse:
+    properties:
+      favorites:
+        items:
+          type: string
+        type: array
+      values:
+        additionalProperties:
+          type: string
+        type: object
+    type: object
+  UserShort:
+    properties:
+      full_name:
+        type: string
+      id:
+        type: integer
+      username:
+        type: string
+    required:
+    - full_name
+    - id
+    - username
+    type: object
+  dto.TickerLogoResolveResponse:
+    properties:
+      isin:
+        type: string
+      logo_url:
+        type: string
+      source:
+        type: string
+      ticker:
+        type: string
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API for managing retail stuff, users, organizations, and audit logs.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Retail API
+  version: "1.0"
+paths:
+  /audit-logs:
+    get:
+      description: Returns a paginated list of audit logs with filters
+      parameters:
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Search term
+        in: query
+        name: search
+        type: string
+      - description: Action filter
+        in: query
+        name: action
+        type: string
+      - description: Entity type filter
+        in: query
+        name: entity_type
+        type: string
+      - description: Entity id filter
+        in: query
+        name: entity_id
+        type: string
+      - description: Performed by user ID filter
+        in: query
+        name: performed_by
+        type: integer
+      - description: Start date (RFC3339 or YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (RFC3339 or YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Sort field (id, action, severity, entity_type, performed_by,
+          timestamp)
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction (asc, desc)
+        in: query
+        name: sort_dir
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/AuditLogListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: List audit logs
+      tags:
+      - audit-logs
+  /audit-logs/{id}:
+    get:
+      description: Returns details of an audit log entry
+      parameters:
+      - description: Audit Log ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/AuditLogResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get audit log
+      tags:
+      - audit-logs
+  /audit-logs/actions:
+    get:
+      description: Returns available actions and entity types for filtering audit
+        logs
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get audit log actions and entity types
+      tags:
+      - audit-logs
+  /logout:
+    post:
+      description: Logs out the current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Logout
+      tags:
+      - auth
+  /me:
+    get:
+      consumes:
+      - application/json
+      description: Returns profile on logged in user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PermissionsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get self info
+      tags:
+      - users
+  /me/channels/telegram:
+    delete:
+      description: Removes Telegram channel connection and disables Telegram login
+        approval for the current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TelegramStatusResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Unlink Telegram channel
+      tags:
+      - channels
+    get:
+      description: Returns Telegram channel connection status and whether login approval
+        is enabled
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TelegramStatusResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get Telegram channel status
+      tags:
+      - channels
+    patch:
+      consumes:
+      - application/json
+      description: Updates Telegram login approval settings for the current user
+      parameters:
+      - description: Telegram channel settings
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/TelegramPatchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TelegramStatusResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Update Telegram channel settings
+      tags:
+      - channels
+  /me/channels/telegram/connect:
+    post:
+      description: Generates a one-time Telegram channel connect link for the current
+        user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TelegramConnectResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Create Telegram channel connect link
+      tags:
+      - channels
+  /me/portfolios:
+    get:
+      description: Returns current user portfolio profiles with provider capabilities
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/PortfolioProfile'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: List portfolio profiles
+      tags:
+      - portfolio
+    post:
+      consumes:
+      - application/json
+      description: Creates provider-backed portfolio profile for the current user
+      parameters:
+      - description: Portfolio profile payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/PortfolioProfileCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/PortfolioProfile'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Create portfolio profile
+      tags:
+      - portfolio
+  /me/portfolios/{id}:
+    delete:
+      description: Deletes selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Delete portfolio profile
+      tags:
+      - portfolio
+    patch:
+      consumes:
+      - application/json
+      description: Updates selected portfolio profile (name/default/config/secret)
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Portfolio profile patch payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/PortfolioProfilePatchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioProfile'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Update portfolio profile
+      tags:
+      - portfolio
+  /me/portfolios/{id}/actions/{action}:
+    post:
+      consumes:
+      - application/json
+      description: Executes provider-specific action for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Provider action id
+        in: path
+        name: action
+        required: true
+        type: string
+      - description: Action payload
+        in: body
+        name: payload
+        schema:
+          $ref: '#/definitions/PortfolioActionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioActionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Run provider action
+      tags:
+      - portfolio
+  /me/portfolios/{id}/composition:
+    get:
+      description: Returns composition snapshot for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Snapshot date (YYYY-MM-DD)
+        in: query
+        name: date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/PortfolioCompositionEntry'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get portfolio composition snapshot
+      tags:
+      - portfolio
+  /me/portfolios/{id}/composition/series:
+    get:
+      description: Returns ticker composition series for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comma-separated tickers
+        in: query
+        name: tickers
+        type: string
+      - description: Top constituents count (0 = all)
+        in: query
+        name: topCount
+        type: integer
+      - description: 'Ticker selection mode: fixed|rolling'
+        in: query
+        name: selectionMode
+        type: string
+      - description: Selection date (YYYY-MM-DD)
+        in: query
+        name: selectionDate
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: till
+        type: string
+      - description: Downsample interval in days
+        in: query
+        name: intervalDays
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              items:
+                $ref: '#/definitions/PortfolioCompositionSeriesPoint'
+              type: array
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get portfolio composition series
+      tags:
+      - portfolio
+  /me/portfolios/{id}/history:
+    get:
+      description: Returns history points for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: till
+        type: string
+      - description: Downsample interval in days
+        in: query
+        name: intervalDays
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/PortfolioHistoryPoint'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get portfolio history
+      tags:
+      - portfolio
+  /me/portfolios/{id}/operations:
+    get:
+      description: Returns portfolio operations history with cursor pagination
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Cursor from previous response
+        in: query
+        name: cursor
+        type: string
+      - description: Page size (1-200, default 50)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioOperationsHistoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get portfolio operations
+      tags:
+      - portfolio
+  /me/portfolios/{id}/rebalances:
+    get:
+      description: Lists persisted rebalances for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Max number of rows
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/PortfolioRebalanceRun'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: List rebalance drafts
+      tags:
+      - portfolio
+    post:
+      consumes:
+      - application/json
+      description: Creates a persisted rebalance draft (planning only, no execution)
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Rebalance draft payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/PortfolioRebalanceCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Create rebalance draft
+      tags:
+      - portfolio
+  /me/portfolios/{id}/rebalances/{rebalanceId}:
+    delete:
+      description: Deletes selected rebalance draft and all related records
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Rebalance run id
+        in: path
+        name: rebalanceId
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Delete rebalance draft
+      tags:
+      - portfolio
+    get:
+      description: Returns run metadata and persisted planning payload (input, output,
+        summary)
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Rebalance run id
+        in: path
+        name: rebalanceId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get rebalance draft detail
+      tags:
+      - portfolio
+  /me/portfolios/{id}/rebalances/{rebalanceId}/execute:
+    post:
+      description: Starts Temporal workflow to execute planned rebalance transactions
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Rebalance run id
+        in: path
+        name: rebalanceId
+        required: true
+        type: integer
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceRun'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Execute rebalance draft
+      tags:
+      - portfolio
+  /me/portfolios/{id}/rebalances/{rebalanceId}/status:
+    get:
+      description: Returns pollable run status with live progress, item statuses,
+        and links
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Rebalance run id
+        in: path
+        name: rebalanceId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceStatusResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get rebalance status
+      tags:
+      - portfolio
+  /me/portfolios/{id}/rebalances/schedule:
+    delete:
+      description: Deletes persisted rebalance schedule config for selected portfolio
+        profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Delete rebalance schedule config
+      tags:
+      - portfolio
+    get:
+      description: Returns persisted rebalance schedule config for selected portfolio
+        profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceScheduleConfigResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get rebalance schedule config
+      tags:
+      - portfolio
+    put:
+      consumes:
+      - application/json
+      description: Creates or updates persisted rebalance schedule config for selected
+        portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Schedule config payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/PortfolioRebalanceScheduleConfigUpsertRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceScheduleConfigResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Upsert rebalance schedule config
+      tags:
+      - portfolio
+  /me/portfolios/{id}/rebalances/schedule/preview:
+    post:
+      consumes:
+      - application/json
+      description: Generates upcoming rebalance timestamps from RFC5545 RRULE and
+        filters by isdayoff workdays and trading session window
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Schedule preview payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/PortfolioRebalanceSchedulePreviewRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioRebalanceSchedulePreviewResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Preview rebalance schedule
+      tags:
+      - portfolio
+  /me/portfolios/{id}/replication:
+    delete:
+      description: Deletes replication config for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Delete portfolio replication config
+      tags:
+      - portfolio
+    put:
+      consumes:
+      - application/json
+      description: Creates or updates replication config for selected portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Replication config payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/PortfolioReplicationConfigUpsertRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioReplicationConfig'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Upsert portfolio replication config
+      tags:
+      - portfolio
+  /me/portfolios/{id}/summary:
+    get:
+      description: Returns unified summary (balances and positions) by portfolio profile
+      parameters:
+      - description: Portfolio profile id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PortfolioSummaryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get portfolio summary
+      tags:
+      - portfolio
+  /me/settings:
+    get:
+      description: Returns settings for the current user, including favorites
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/UserSettingsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get current user settings
+      tags:
+      - settings
+    patch:
+      consumes:
+      - application/json
+      description: Updates settings for the current user, including favorites
+      parameters:
+      - description: Settings payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/UserSettingsPatchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/UserSettingsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Update current user settings
+      tags:
+      - settings
+  /me/tbank:
+    get:
+      description: Returns current user T-Bank connection state and available accounts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TBankConnectionStatusResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get T-Bank integration status
+      tags:
+      - tbank
+  /me/tbank/connect:
+    post:
+      consumes:
+      - application/json
+      description: Saves user token/environment and verifies access by loading accounts
+      parameters:
+      - description: T-Bank connect payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/TBankConnectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TBankConnectionStatusResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Connect T-Bank account
+      tags:
+      - tbank
+  /me/tbank/default-account:
+    post:
+      consumes:
+      - application/json
+      description: Sets connected account to use by default for portfolio actions
+      parameters:
+      - description: Default account payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/TBankSetDefaultAccountRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TBankConnectionStatusResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Set T-Bank default account
+      tags:
+      - tbank
+  /me/tbank/disconnect:
+    post:
+      description: Removes saved T-Bank credentials for the current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: boolean
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Disconnect T-Bank account
+      tags:
+      - tbank
+  /me/tbank/instruments/lookup:
+    get:
+      description: Resolves T-Bank instrument candidates by MOEX ticker and optional
+        class code
+      parameters:
+      - description: MOEX ticker
+        in: query
+        name: ticker
+        required: true
+        type: string
+      - description: MOEX class code (for exact filtering)
+        in: query
+        name: class_code
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TBankInstrumentLookupResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Find T-Bank instrument id by ticker
+      tags:
+      - tbank
+  /moex/indexes/{secid}/composition:
+    get:
+      description: Returns index composition snapshot
+      parameters:
+      - description: Index SECID
+        in: path
+        name: secid
+        required: true
+        type: string
+      - description: Snapshot date (YYYY-MM-DD)
+        in: query
+        name: date
+        type: string
+      - description: Response language (ru/en)
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/MoexIndexCompositionEntry'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX index composition
+      tags:
+      - moex
+  /moex/indexes/{secid}/composition/series:
+    get:
+      description: Returns downsampled weight series for index tickers
+      parameters:
+      - description: Index SECID
+        in: path
+        name: secid
+        required: true
+        type: string
+      - description: Comma-separated list of tickers (optional; backend can pick top
+          constituents)
+        in: query
+        name: tickers
+        type: string
+      - description: 'When tickers are omitted: number of top constituents by latest
+          snapshot (0 = all, default 10)'
+        in: query
+        name: topCount
+        type: integer
+      - description: 'Ticker auto-selection mode when tickers are omitted: fixed|rolling
+          (default fixed)'
+        in: query
+        name: selectionMode
+        type: string
+      - description: Top selection date for fixed mode (YYYY-MM-DD, default till/today)
+        in: query
+        name: selectionDate
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: till
+        type: string
+      - description: Downsample interval in days
+        in: query
+        name: intervalDays
+        type: integer
+      - description: Response language (ru/en)
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              items:
+                $ref: '#/definitions/MoexIndexTickerAnalyticsPoint'
+              type: array
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX index composition series
+      tags:
+      - moex
+  /moex/indexes/{secid}/history:
+    get:
+      description: Returns downsampled history for a MOEX index
+      parameters:
+      - description: Index SECID
+        in: path
+        name: secid
+        required: true
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: till
+        type: string
+      - description: Downsample interval in days
+        in: query
+        name: intervalDays
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/MoexIndexHistoryPoint'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX index history
+      tags:
+      - moex
+  /moex/indexes/overview:
+    get:
+      description: Returns indexes list, collections, and membership map
+      parameters:
+      - description: Response language (ru/en)
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/MoexIndexesOverviewResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX indexes overview
+      tags:
+      - moex
+  /moex/sync/coverage:
+    get:
+      description: Returns rows from moex.data_coverage with optional filters
+      parameters:
+      - description: Dataset filter
+        in: query
+        name: dataset
+        type: string
+      - description: Entity key filter
+        in: query
+        name: entityKey
+        type: string
+      - description: From date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: Till date (YYYY-MM-DD)
+        in: query
+        name: till
+        type: string
+      - description: Result limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/MoexCoverageResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX coverage rows
+      tags:
+      - moex
+  /moex/sync/runs:
+    get:
+      description: Returns rows from moex.sync_runs with optional filters
+      parameters:
+      - description: Dataset filter
+        in: query
+        name: dataset
+        type: string
+      - description: Entity key filter
+        in: query
+        name: entityKey
+        type: string
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Result limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/MoexSyncRunResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX sync run history
+      tags:
+      - moex
+  /moex/sync/state:
+    get:
+      description: Returns rows from moex.sync_state with optional filters
+      parameters:
+      - description: Dataset filter
+        in: query
+        name: dataset
+        type: string
+      - description: Entity key filter
+        in: query
+        name: entityKey
+        type: string
+      - description: Result limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/MoexSyncStateResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get MOEX sync state rows
+      tags:
+      - moex
+  /tickers/logo:
+    get:
+      description: Resolves a public logo URL by ticker symbol
+      parameters:
+      - description: Ticker symbol
+        in: query
+        name: ticker
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TickerLogoResolveResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Resolve ticker logo URL
+      tags:
+      - branding
+  /users:
+    get:
+      description: Returns a paginated list of users
+      parameters:
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Search term
+        in: query
+        name: search
+        type: string
+      - description: Sort by field
+        in: query
+        name: sort_by
+        type: string
+      - description: Sort direction (asc/desc)
+        in: query
+        name: sort_dir
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/UserListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: List users
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user
+      parameters:
+      - description: User info
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Create user
+      tags:
+      - users
+  /users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Delete a user
+      tags:
+      - users
+    get:
+      description: Returns details of a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/UserResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Get user
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Updates an existing user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: User update info
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Update user
+      tags:
+      - users
+  /users/{id}/block:
+    post:
+      description: Blocks a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Block user
+      tags:
+      - users
+  /users/{id}/unblock:
+    post:
+      description: Unblocks a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/ErrorResponse'
+      summary: Unblock user
+      tags:
+      - users
+securityDefinitions:
+  BasicAuth:
+    type: basic
+swagger: "2.0"

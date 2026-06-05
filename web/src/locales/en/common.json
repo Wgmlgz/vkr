@@ -1,0 +1,1077 @@
+{
+  "navigation": {
+    "cards": {
+      "moex": {
+        "title": "MOEX indexes",
+        "button": "Open indexes"
+      },
+      "auditLogs": {
+        "title": "Audit logs",
+        "button": "View logs"
+      },
+      "users": {
+        "title": "Users",
+        "button": "Manage users"
+      },
+      "settings": {
+        "title": "Settings",
+        "button": "Open settings"
+      },
+      "portfolio": {
+        "title": "Portfolio",
+        "button": "Open portfolio"
+      }
+    },
+    "portfolio": {
+      "details": "Details",
+      "overview": "Overview",
+      "compare": "Compare",
+      "actions": "Actions",
+      "analytics": "Analytics",
+      "replication": "Replication",
+      "operations": "Operations",
+      "profiles": "All profiles"
+    },
+    "brand": "Replicant",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "section": "Navigation",
+    "signOut": "Sign out",
+    "signIn": "Sign in",
+    "themeToggle": "Toggle theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Welcome. Choose a section to get started."
+  },
+  "landing": {
+    "features": {
+      "benchmark": {
+        "title": "Choose a benchmark",
+        "description": "Explore available indexes and use them as a reference point for portfolio structure."
+      },
+      "portfolio": {
+        "title": "Manage your portfolio",
+        "description": "Track holdings, operations, cash balances, and how closely the portfolio follows its target structure."
+      },
+      "rebalance": {
+        "title": "Plan rebalancing",
+        "description": "Prepare portfolio updates based on target weights, available capital, trading constraints, and schedule settings."
+      }
+    },
+    "primaryAuthenticated": "Open portfolio",
+    "primaryGuest": "Sign in",
+    "kicker": "Index Replication Platform",
+    "title": "Personalized index investing made easier.",
+    "description": "A platform for creating, tracking, and maintaining portfolios that follow a selected market benchmark while preserving user control over composition and rebalancing."
+  },
+  "settings": {
+    "telegram": {
+      "errors": {
+        "load": "Failed to load Telegram verification settings.",
+        "connectLink": "Failed to create Telegram connect link.",
+        "update": "Failed to update Telegram verification settings.",
+        "unlink": "Failed to unlink Telegram."
+      },
+      "unlinkConfirm": "Unlink Telegram from your account? This will disable Telegram login verification.",
+      "title": "Telegram verification",
+      "description": "Connect Telegram account and manage login verification settings.",
+      "loading": "Loading Telegram verification settings...",
+      "connectionLabel": "Connection:",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "username": "Telegram account: @{{username}}",
+      "enableLogin2FA": "Enable Telegram login verification",
+      "enableLogin2FADescription": "When enabled, sign-in requires Telegram approval after password.",
+      "generateLink": "Generate connect link",
+      "openBot": "Open bot chat",
+      "unlink": "Unlink Telegram",
+      "connectLinkReady": "Open this one-time connect link:",
+      "expiresAt": "Link expires at {{time}}"
+    },
+    "page": {
+      "title": "Settings",
+      "description": "Manage preferences, integrations and see account details.",
+      "appSettingsTitle": "Application settings",
+      "apiUrlLabel": "API base URL",
+      "apiUrlPlaceholder": "http://localhost:8080",
+      "defaultThresholdLabel": "Default threshold",
+      "oneThresholdLabel": "One threshold",
+      "oneOtherThresholdLabel": "One other threshold",
+      "languageTitle": "Language preferences",
+      "languageLabel": "Language",
+      "languageEnglish": "English",
+      "languageLoading": "Loading language...",
+      "languageSave": "Save language",
+      "languageSaving": "Saving...",
+      "languageSaved": "Language preference saved.",
+      "languageLoadError": "Failed to load language preference.",
+      "languageSaveError": "Failed to save language preference.",
+      "loading": "Loading...",
+      "currentUserTitle": "Current user info",
+      "loginLabel": "Login",
+      "fullNameLabel": "Full name",
+      "none": "(none)",
+      "roleLabel": "Role",
+      "blockedLabel": "Blocked",
+      "yes": "Yes",
+      "no": "No",
+      "createdLabel": "Created",
+      "lastActiveLabel": "Last active",
+      "never": "(never)",
+      "notAuthorized": "Not authenticated."
+    }
+  },
+  "moex": {
+    "filters": {
+      "groups": "Groups",
+      "currency": "Currency",
+      "board": "Board",
+      "type": "Type",
+      "lastActive": "Last active",
+      "lastActive1m": "Within 1M",
+      "lastActive3m": "Within 3M",
+      "lastActive6m": "Within 6M",
+      "lastActive1y": "Within 1Y",
+      "lastActiveAll": "Any time",
+      "compositionOnly": "With composition only",
+      "sort": "Sort",
+      "clear": "Clear filters",
+      "emptyValues": "No values available",
+      "loadingGroups": "Loading index groups...",
+      "emptyCurrency": "No currency",
+      "emptyBoard": "No board",
+      "emptyType": "No type"
+    },
+    "groups": {
+      "uncategorized": "Uncategorized",
+      "more_one": "moex.groups.more",
+      "more_other": "moex.groups.more",
+      "list": "Groups: {{groups}}",
+      "none": "Groups: Uncategorized"
+    },
+    "chart": {
+      "title": "Chart",
+      "period": "Period: {{range}} | Currency: {{currency}}",
+      "range": {
+        "label": "Range",
+        "more": "More",
+        "1m": "1M",
+        "3m": "3M",
+        "6m": "6M",
+        "ytd": "YTD",
+        "1y": "1Y",
+        "3y": "3Y",
+        "5y": "5Y",
+        "max": "Max",
+        "custom": "Custom",
+        "customRange": "{{from}} to {{till}}",
+        "from": "From",
+        "to": "To"
+      },
+      "interval": {
+        "label": "Interval",
+        "more": "More",
+        "auto": "Auto",
+        "1d": "1D",
+        "2d": "2D",
+        "3d": "3D",
+        "1w": "1W",
+        "2w": "2W",
+        "1m": "1M"
+      },
+      "view": {
+        "label": "View",
+        "price": "Price",
+        "percent": "Percent change"
+      },
+      "type": {
+        "label": "Chart",
+        "line": "Line",
+        "candlestick": "Candlestick"
+      },
+      "board": "Board {{board}}",
+      "max": "Max {{value}}",
+      "min": "Min {{value}}",
+      "loading": "Loading chart...",
+      "noData": "No data to display."
+    },
+    "composition": {
+      "title": "Composition",
+      "asOf": "As of {{date}}",
+      "tabs": {
+        "label": "Tab",
+        "snapshot": "Snapshot",
+        "trend": "Weight trend",
+        "stacked": "Stacked area"
+      },
+      "topCount": "Top {{count}}",
+      "topLabel": "Top",
+      "selectionDate": "Fixed date",
+      "selectionMode": {
+        "label": "Selection",
+        "fixed": "Fixed date",
+        "rolling": "Rolling Top N"
+      },
+      "legend": {
+        "openTicker": "Open ticker page",
+        "latestWeight": "Latest weight: {{value}}%",
+        "snapshotWeight": "Snapshot weight: {{value}}%",
+        "asOf": "As of {{date}}"
+      },
+      "all": "All",
+      "other": "Other",
+      "loading": "Loading composition...",
+      "noData": "No composition data to display.",
+      "noSeries": "No weight history for the selected range.",
+      "error": "Failed to load index composition."
+    },
+    "sort": {
+      "nameAsc": "Name (A-Z)",
+      "nameDesc": "Name (Z-A)",
+      "codeAsc": "Code (A-Z)",
+      "codeDesc": "Code (Z-A)",
+      "currencyAsc": "Currency",
+      "boardAsc": "Board",
+      "calcAsc": "Calculation type"
+    },
+    "sources": {
+      "indexPage": "Open MOEX index page for {{secid}}",
+      "selectIndex": "Select an index to open the source.",
+      "overview": "Open MOEX index values",
+      "indexConstituents": "Open MOEX constituents page for {{secid}}",
+      "list": "Open MOEX index list"
+    },
+    "title": "MOEX indexes",
+    "description": "Select an index to review performance over time.",
+    "status": {
+      "inactiveSince": "Inactive since {{date}}"
+    },
+    "errors": {
+      "history": "Failed to load index history.",
+      "indexes": "Failed to load index list.",
+      "settings": "Failed to load user settings.",
+      "groups": "Failed to load index groups."
+    },
+    "list": {
+      "favorites": "Favorites",
+      "codeWithName": "{{secid}} - {{name}}",
+      "codeOnly": "{{secid}}",
+      "addFavorite": "Add to favorites",
+      "title": "Index list",
+      "searchPlaceholder": "Search by name or code",
+      "found_one": "Found: {{count}}",
+      "found_other": "Found: {{count}}",
+      "onlyFavorites": "Only favorites",
+      "empty": "Nothing found.",
+      "noFavorites": "No favorites match your query."
+    },
+    "pagination": {
+      "rowsPerPage": "Rows per page",
+      "pageOf": "{{page}} of {{pageCount}}",
+      "previous": "Previous page",
+      "next": "Next page"
+    }
+  },
+  "portfolio": {
+    "chart": {
+      "title": "Portfolio value",
+      "description": "Operation-derived value series based on current holdings.",
+      "error": "Failed to load portfolio history.",
+      "noData": "No history data to display.",
+      "noBenchmark": "No benchmark selected. Configure benchmark in Replication tab.",
+      "mode": {
+        "label": "Series mode",
+        "portfolio": "Portfolio",
+        "index": "Index",
+        "compare": "Compare"
+      },
+      "range": {
+        "label": "Range",
+        "more": "More",
+        "1m": "1M",
+        "3m": "3M",
+        "6m": "6M",
+        "ytd": "YTD",
+        "1y": "1Y",
+        "3y": "3Y",
+        "5y": "5Y",
+        "max": "Max",
+        "custom": "Custom",
+        "from": "From",
+        "to": "To"
+      },
+      "interval": {
+        "label": "Interval",
+        "more": "More",
+        "auto": "Auto",
+        "1d": "1D",
+        "2d": "2D",
+        "3d": "3D",
+        "1w": "1W",
+        "2w": "2W",
+        "1m": "1M"
+      },
+      "view": {
+        "label": "View",
+        "price": "Price",
+        "percent": "Percent change"
+      },
+      "type": {
+        "label": "Chart",
+        "line": "Line",
+        "candlestickDisabled": "Candlestick (N/A)"
+      }
+    },
+    "composition": {
+      "title": "Portfolio composition",
+      "description": "Portfolio weights by ticker over time.",
+      "asOf": "As of {{date}}",
+      "source": {
+        "label": "Composition source",
+        "portfolio": "Portfolio",
+        "index": "Index"
+      },
+      "topLabel": "Top",
+      "all": "All",
+      "selectionDate": "Selection date",
+      "other": "Other",
+      "error": "Failed to load portfolio composition.",
+      "noBenchmark": "No benchmark selected. Configure benchmark in Replication tab.",
+      "noData": "No composition data to display.",
+      "noSeries": "No composition series data to display.",
+      "tabs": {
+        "label": "Tab",
+        "snapshot": "Snapshot",
+        "trend": "Trend",
+        "stacked": "Stacked",
+        "compare": "Compare"
+      },
+      "selectionMode": {
+        "label": "Selection mode",
+        "fixed": "Fixed",
+        "rolling": "Rolling"
+      },
+      "compare": {
+        "description": "Compare portfolio composition against benchmark weights.",
+        "loading": "Loading comparison...",
+        "noData": "No comparison data to display.",
+        "summary": {
+          "trackingError": "Tracking error",
+          "meanAbsActive": "Mean absolute active",
+          "overlap": "Overlap",
+          "overweightCount": "Overweight tickers",
+          "underweightCount": "Underweight tickers",
+          "missingCount": "Missing tickers"
+        },
+        "columns": {
+          "ticker": "Ticker",
+          "name": "Name",
+          "portfolioWeight": "Portfolio %",
+          "benchmarkWeight": "Benchmark %",
+          "activeWeight": "Active %",
+          "absActive": "Abs active %",
+          "errorContribution": "Error contrib %",
+          "status": "Status"
+        },
+        "status": {
+          "overweight": "Overweight",
+          "underweight": "Underweight",
+          "neutral": "Neutral",
+          "portfolio_only": "Only in portfolio",
+          "benchmark_only": "Only in benchmark"
+        }
+      },
+      "legend": {
+        "openTicker": "Open ticker page",
+        "latestWeight": "Latest weight: {{value}}%",
+        "snapshotWeight": "Snapshot weight: {{value}}%",
+        "asOf": "As of {{date}}"
+      }
+    },
+    "replication": {
+      "modeOptions": {
+        "full": "Full replication"
+      },
+      "selector": {
+        "title": "Select MOEX benchmark index",
+        "description": "Browse MOEX indexes and confirm selection.",
+        "selectedValue": "Selected: {{secid}}",
+        "noSelection": "No index selected.",
+        "cancelButton": "Cancel",
+        "selectButton": "Select and save"
+      },
+      "title": "Replication config",
+      "description": "Configure replication parameters for future rebalancing.",
+      "selectPrompt": "Select a portfolio profile to configure replication.",
+      "tabs": {
+        "settings": "Settings",
+        "drafts": "Runs"
+      },
+      "schedule": {
+        "title": "Schedule config",
+        "description": "Configure rebalancing schedule and parameters.",
+        "enableLabel": "Enable schedule",
+        "enableHint": "When disabled, the schedule is saved but no next run is planned.",
+        "frequencyLabel": "Frequency",
+        "frequency": {
+          "daily": "Daily",
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "customInterval": "Custom interval"
+        },
+        "preferredTimeLabel": "Preferred time",
+        "businessDayAdjustment": {
+          "label": "Business-day adjustment",
+          "hint": "Applied when an event falls on a non-trading day. For monthly schedules, modified following is usually best to avoid skipped months.",
+          "tooltipLabel": "Explain business-day adjustment policies",
+          "tooltip": {
+            "title": "Policy behavior",
+            "strict": "Strict: keep the original date/time only. If it falls on a non-trading day, that event is skipped.",
+            "following": "Following: move to the next trading day.",
+            "preceding": "Preceding: move to the previous trading day.",
+            "modifiedFollowing": "Modified following: move to the next trading day, but if that changes month, move to the previous trading day.",
+            "modifiedPreceding": "Modified preceding: move to the previous trading day, but if that changes month, move to the next trading day."
+          },
+          "options": {
+            "strict": "Strict (skip non-trading day)",
+            "following": "Following (next trading day)",
+            "preceding": "Preceding (previous trading day)",
+            "modifiedFollowing": "Modified following (recommended)",
+            "modifiedPreceding": "Modified preceding"
+          }
+        },
+        "calendarTitle": "Calendar",
+        "calendarHint": "Preview window is derived from visible month: {{from}} to {{to}}.",
+        "weekdays": {
+          "sun": "Sunday",
+          "mon": "Monday",
+          "tue": "Tuesday",
+          "wed": "Wednesday",
+          "thu": "Thursday",
+          "fri": "Friday",
+          "sat": "Saturday"
+        },
+        "weeklyDayLabel": "Day of week",
+        "monthlyDayLabel": "Day of month",
+        "customIntervalDaysLabel": "Interval days",
+        "customAnchorLabel": "Anchor date and time",
+        "datePlaceholder": "Pick date",
+        "timeLabel": "Time",
+        "previewButton": "Preview schedule",
+        "previewWorking": "Building preview...",
+        "saveButton": "Save schedule",
+        "saveWorking": "Saving schedule...",
+        "discardButton": "Discard changes",
+        "deleteButton": "Delete saved",
+        "deleteWorking": "Deleting...",
+        "savedAtLabel": "Saved at",
+        "savedAtEmpty": "Not saved",
+        "previewTitle": "Preview result",
+        "eventsCount": "Events: {{count}}",
+        "previewEmpty": "Run preview to see generated events and MOEX diagnostics.",
+        "legendEventDay": "Day has accepted events",
+        "eventsTitle": "Events",
+        "eventsEmpty": "No events in current month.",
+        "eventsAt": "Event time",
+        "selectedDateTitle": "Selected date: {{date}}",
+        "selectedDateNeedPreview": "Run preview to inspect this date.",
+        "selectedDateEventsLabel": "Planned events:",
+        "selectedDateNoEvents": "No planned events on this date.",
+        "selectedDateMoexSource": "Source:",
+        "selectedDateMoexWorkday": "Workday:",
+        "selectedDateDayType": "Day type:",
+        "selectedDateMoexWindow": "Window:",
+        "selectedDateNoMoex": "No calendar data for this date in current preview.",
+        "moexTitle": "MOEX schedule data",
+        "moexEngine": "Engine:",
+        "moexCalendar": "Resolved calendar",
+        "moexEmpty": "No MOEX calendar rows in selected range.",
+        "moexSource": "Source",
+        "moexWorkday": "Workday",
+        "moexWindow": "Window",
+        "moexDate": "Date",
+        "dayTypes": {
+          "workday": "Workday",
+          "nonWorkingDay": "Non-working day",
+          "shortenedWorkday": "Shortened workday",
+          "specialWorkday": "Special workday",
+          "publicHoliday": "Public holiday",
+          "unknown": "Unknown"
+        },
+        "yes": "yes",
+        "no": "no",
+        "errors": {
+          "preferredTime": "Preferred time must be in HH:mm format.",
+          "preferredTimeWindow": "MOEX is not working at this time. Choose a time between {{from}} and {{to}}.",
+          "monthlyDay": "Monthly day must be from 1 to 31.",
+          "customIntervalDays": "Custom interval days must be from 1 to 365.",
+          "dtstart": "Failed to build start date for RRULE.",
+          "preview": "Failed to preview rebalance schedule.",
+          "load": "Failed to load saved schedule.",
+          "save": "Failed to save schedule.",
+          "delete": "Failed to delete saved schedule."
+        }
+      },
+      "rebalances": {
+        "detailModeLabel": "Mode",
+        "detailExecutionLabel": "Execution mode",
+        "detailAsOfLabel": "As-of date",
+        "detailCreatedLabel": "Created",
+        "warningsTitle": "Warnings",
+        "inputTitle": "Input",
+        "outputTitle": "Output",
+        "summaryTitle": "Summary",
+        "inputInvestableCapital": "Investable capital",
+        "inputHoldingsCount": "Holdings count",
+        "inputBenchmarkCount": "Benchmark count",
+        "inputInstrumentsCount": "Instruments count",
+        "inputMoneyCount": "Money rows",
+        "inputMoneyLabel": "Input money",
+        "outputMoneyLabel": "Output money",
+        "summaryItemsTotal": "Items total",
+        "summaryActionable": "Actionable items",
+        "summaryUnresolved": "Unresolved items",
+        "summaryTurnover": "Estimated turnover",
+        "statusTitle": "Status",
+        "statusRefreshing": "Refreshing live status...",
+        "statusReady": "Live status ready",
+        "statusPhaseLabel": "Phase",
+        "statusStageLabel": "Current step",
+        "statusCompletion": "Completion",
+        "statusLastEventAt": "Last event",
+        "statusPhase": {
+          "planning": "Planning",
+          "executing": "Executing",
+          "finished": "Finished",
+          "failed": "Failed",
+          "unknown": "Unknown"
+        },
+        "statusStage": {
+          "planningQueued": "Waiting in planning queue",
+          "planningStarted": "Planning run started",
+          "planningSnapshotLoading": "Loading portfolio and benchmark snapshot",
+          "planningAlgorithmRunning": "Running planning algorithm",
+          "planningEncodingOutput": "Encoding planning output",
+          "planningPersisting": "Persisting planning draft",
+          "planningCompleted": "Planning finished",
+          "planningFailed": "Planning failed",
+          "executionRunning": "Execution in progress",
+          "executionStarting": "Preparing execution run",
+          "executionPreparingItems": "Preparing execution items",
+          "executionProviderUnsupported": "Provider does not support automatic execution",
+          "executionNoItems": "No actionable items to execute",
+          "executionItemRunning": "Executing item",
+          "executionFinalizing": "Finalizing execution result",
+          "executionCompleted": "Execution completed",
+          "executionPartiallyCompleted": "Execution partially completed",
+          "executionFailed": "Execution failed"
+        },
+        "runStatusBadge": {
+          "planning": "Planning",
+          "planningDone": "Planning done",
+          "planningFailed": "Planning failed",
+          "executing": "Executing",
+          "completed": "Completed",
+          "partiallyCompleted": "Partially completed",
+          "failed": "Failed",
+          "unknown": "Unknown"
+        },
+        "statusCountersTitle": "Status counters",
+        "statusCounters": {
+          "total": "Total items",
+          "actionable": "Actionable items",
+          "pending": "Pending",
+          "executing": "Executing",
+          "completed": "Completed",
+          "failed": "Failed"
+        },
+        "tabs": {
+          "summary": "Summary",
+          "outputItems": "Output: Items",
+          "outputMoney": "Output: Money",
+          "transactions": "Transactions",
+          "inputHoldings": "Input: Holdings",
+          "inputBenchmark": "Input: Benchmark",
+          "inputInstruments": "Input: Instruments",
+          "inputMoney": "Input: Money",
+          "executionItems": "Execution: Items",
+          "executionEvents": "Execution: Events"
+        },
+        "itemsColumns": {
+          "sequence": "Seq",
+          "ticker": "Ticker",
+          "instrumentId": "Instrument ID",
+          "side": "Side",
+          "quantity": "Quantity",
+          "currentQty": "Current qty",
+          "targetQty": "Target qty",
+          "deltaQty": "Delta qty",
+          "currentWeight": "Current %",
+          "targetWeight": "Target %",
+          "idealWeight": "Ideal %",
+          "price": "Price",
+          "currency": "Currency",
+          "lotSize": "Lot size",
+          "asOfAt": "As-of",
+          "source": "Source",
+          "available": "Available",
+          "blocked": "Blocked",
+          "amount": "Amount",
+          "status": "Status",
+          "reason": "Reason"
+        },
+        "emptyItems": "No planned items.",
+        "emptyTransactions": "No transactions.",
+        "emptyMoney": "No money rows.",
+        "emptyInputHoldings": "No input holdings.",
+        "emptyInputBenchmark": "No input benchmark rows.",
+        "emptyInputInstruments": "No input instruments.",
+        "emptyExecutionItems": "No execution items.",
+        "emptyExecutionEvents": "No execution events.",
+        "executionItemsColumns": {
+          "ticker": "Ticker",
+          "instrumentId": "Instrument ID",
+          "side": "Side",
+          "deltaQty": "Delta qty",
+          "status": "Status",
+          "lastError": "Last error",
+          "operationId": "Operation ID",
+          "lastEventAt": "Last event"
+        },
+        "executionLinksColumns": {
+          "id": "Event ID",
+          "itemId": "Item ID",
+          "status": "Status",
+          "operationId": "Operation ID",
+          "metadata": "Metadata",
+          "createdAt": "Created"
+        },
+        "executionModeLabel": "Execution mode",
+        "executionModeOptions": {
+          "manual": "Manual",
+          "automatic": "Automatic"
+        },
+        "createDraftWorking": "Creating draft...",
+        "createDraftButton": "Create draft",
+        "title": "Rebalance runs",
+        "description": "Create deterministic planning drafts and inspect run details across planning and execution.",
+        "openCreateDialogButton": "Create draft",
+        "createDraftDisabledReason": "Enable replication in Settings to create a draft.",
+        "loadingList": "Loading rebalance runs...",
+        "emptyList": "No rebalance runs yet.",
+        "executeDraftButton": "Execute",
+        "executeDraftRetry": "Retry",
+        "executeDraftRunning": "Running",
+        "executeDraftDone": "Executed",
+        "entity": {
+          "draft": "Draft",
+          "run": "Run"
+        },
+        "openTooltip": "Open {{entity}} details",
+        "deleteButton": "Delete {{entity}}",
+        "deleteDraftWorking": "Deleting...",
+        "deleteConfirmTitle": "Delete {{entity}} #{{id}}?",
+        "deleteConfirmDescriptionDraft": "This will remove the draft and all planned items.",
+        "deleteConfirmDescriptionRun": "This will remove the run and all related records.",
+        "deleteConfirmAction": "Delete {{entity}}",
+        "createDialogTitle": "Create rebalance draft",
+        "detailTitle": "{{entity}} #{{id}}",
+        "selectPrompt": "Select a run to see details.",
+        "loadingDetail": "Loading run details...",
+        "closeButton": "Close",
+        "scheduledRun": {
+          "idLabel": "#auto",
+          "badge": "Scheduled",
+          "settingsButton": "Settings",
+          "dialogTitle": "Edit scheduled run time",
+          "dialogHint": "The scheduled run time is normally computed automatically. Change it manually only when required.",
+          "timeLabel": "Scheduled run time",
+          "saveButton": "Save time",
+          "saveWorking": "Saving...",
+          "missingRRule": "Cannot save schedule time because saved schedule rule is missing."
+        }
+      },
+      "errors": {
+        "loadRebalances": "Failed to load rebalance runs.",
+        "loadSchedule": "Failed to load rebalance schedule.",
+        "loadRebalanceDetail": "Failed to load rebalance run detail.",
+        "loadStatus": "Failed to load rebalance status.",
+        "createDraft": "Failed to create rebalance draft.",
+        "executeDraft": "Failed to execute rebalance draft.",
+        "executeDraftNotExecutable": "This run is no longer executable. Status was refreshed.",
+        "deleteDraft": "Failed to delete rebalance run.",
+        "modeParamsObject": "Params must be an object.",
+        "modeParamsJson": "Params must be valid JSON.",
+        "save": "Failed to save replication config.",
+        "clear": "Failed to clear replication config."
+      },
+      "updatedAtEmpty": "Not set",
+      "isEnabledLabel": "Enable replication mode",
+      "toggleConfirmTitle": "Update replication mode?",
+      "toggleConfirmDisableDescription": "Disable replication mode and save this change now?",
+      "toggleConfirmEnableDescription": "Enable replication mode and save this change now?",
+      "modeDialog": {
+        "cancelButton": "Cancel",
+        "title": "Edit mode settings",
+        "description": "Update mode and params. Save to apply changes.",
+        "saveButton": "Save mode settings"
+      },
+      "toggleConfirmDisableAction": "Disable and save",
+      "toggleConfirmEnableAction": "Enable and save",
+      "benchmarkLabel": "Benchmark",
+      "benchmarkEmptyValue": "Not selected",
+      "openBenchmarkInNewTab": "Open benchmark in new tab",
+      "changeBenchmarkButton": "Change benchmark",
+      "selectBenchmarkButton": "Choose benchmark",
+      "clearBenchmarkButton": "Remove benchmark",
+      "clearBenchmarkConfirmTitle": "Clear selected index?",
+      "clearBenchmarkConfirmDescription": "Benchmark selection will be cleared and saved immediately.",
+      "clearBenchmarkConfirmAction": "Clear and save",
+      "selectedBenchmarkValue": "Selected benchmark: {{secid}}",
+      "selectedBenchmarkEmpty": "No benchmark index selected.",
+      "modeKeyLabel": "Mode",
+      "modeParamsLabel": "Params",
+      "modeParamsEmptyValue": "Not set",
+      "modeParamsInvalidValue": "Invalid params",
+      "modeParamsFields": {
+        "lotSizeLabel": "Lot size"
+      },
+      "editModeButton": "Edit settings",
+      "updatedAtLabel": "Last updated",
+      "clearButton": "Disable replication",
+      "clearConfigConfirmTitle": "Disable replication?",
+      "clearConfigConfirmDescription": "Replication mode will be disabled for this profile.",
+      "clearConfigConfirmAction": "Disable replication"
+    },
+    "errors": {
+      "createProfile": "Failed to create portfolio profile.",
+      "deleteProfile": "Failed to delete portfolio profile.",
+      "profileNameRequired": "Profile name is required.",
+      "profileAccountIDRequired": "T-Bank account id is required.",
+      "loadProfiles": "Failed to load portfolio profiles.",
+      "updateProfile": "Failed to update portfolio profile.",
+      "summary": "Failed to load portfolio summary.",
+      "action": "Failed to execute portfolio action.",
+      "operations": "Failed to load portfolio operations."
+    },
+    "profiles": {
+      "title": "Profiles",
+      "description": "Select a profile to open overview, actions, analytics, and operations.",
+      "createButton": "Create profile",
+      "createDialogTitle": "Create portfolio profile",
+      "createDialogDescription": "Choose provider and profile settings.",
+      "createNameLabel": "Profile name",
+      "createNamePlaceholder": "My portfolio profile",
+      "createProviderLabel": "Provider",
+      "providerVirtual": "Virtual",
+      "providerMock": "Mock",
+      "providerTbank": "T-Bank",
+      "createAccountModeLabel": "T-Bank account setup",
+      "createSandboxAccountOption": "Create new sandbox account",
+      "createExistingAccountOption": "Use existing account id",
+      "createAccountIDLabel": "T-Bank account id",
+      "createAccountIDPlaceholder": "Enter connected account id",
+      "createDefaultLabel": "Set as default",
+      "cancelButton": "Cancel",
+      "createSubmit": "Create",
+      "providerLabel": "Provider",
+      "providerSummary": "{{provider}} provider",
+      "defaultLabelShort": "Default",
+      "setDefaultButton": "Make default",
+      "setDefaultAriaLabel": "Set profile {{name}} as default",
+      "removeDefaultAriaLabel": "Remove default from profile {{name}}",
+      "defaultYes": "Yes",
+      "defaultNo": "No",
+      "actionsLabel": "Actions",
+      "actionsSummary": "{{count}} actions available",
+      "updatedLabel": "Updated",
+      "openAriaLabel": "Open profile {{name}}",
+      "overviewButton": "Overview",
+      "deleteAriaLabel": "Delete profile {{name}}",
+      "deleteConfirmTitle": "Delete profile?",
+      "deleteConfirmDescription": "Profile \"{{name}}\" will be removed.",
+      "deleteConfirmAction": "Delete"
+    },
+    "selector": {
+      "noProfiles": "No profiles yet. Create one to get started."
+    },
+    "details": {
+      "profileNameFallback": "Not selected",
+      "editNameAriaLabel": "Edit profile name",
+      "backAriaLabel": "Back to profiles",
+      "editNameTitle": "Edit profile name",
+      "editNameDescription": "Update the display name for this profile.",
+      "editNameLabel": "Profile name",
+      "editNamePlaceholder": "My portfolio profile",
+      "editNameSave": "Save"
+    },
+    "subpages": {
+      "overview": "Overview",
+      "actions": "Actions",
+      "analytics": "Analytics",
+      "replication": "Replication"
+    },
+    "card": {
+      "virtualTradeTicker": "Ticker",
+      "virtualTradeInstrumentID": "Instrument ID",
+      "virtualTradeQuantity": "Quantity",
+      "virtualTradePrice": "Price",
+      "virtualTradeCommission": "Commission",
+      "virtualTradeCurrency": "Currency",
+      "virtualTradeDateTime": "Execution time",
+      "runAction": "Run action",
+      "tbankTestBuyInstrumentID": "Instrument ID",
+      "tbankTestBuyAccountID": "Account ID",
+      "tbankTestBuyQuantity": "Quantity",
+      "profileName": "Profile:",
+      "provider": "Provider:",
+      "refreshButton": "Refresh data",
+      "sandboxCurrency": "Sandbox currency",
+      "sandboxUnits": "Sandbox units",
+      "virtualDepositAmount": "Deposit amount",
+      "moneyCurrency": "Currency",
+      "moneyAvailable": "Available",
+      "moneyBlocked": "Blocked",
+      "moneyWithdrawAvailable": "Withdraw available",
+      "moneyWithdrawBlocked": "Withdraw blocked",
+      "positionTicker": "Ticker",
+      "positionInstrumentID": "Instrument ID",
+      "positionQuantity": "Quantity",
+      "positionCurrentPrice": "Current price",
+      "positionCurrentValue": "Current value",
+      "positionExpectedYield": "Expected yield",
+      "selectPrompt": "Select or create a portfolio profile to load details.",
+      "loading": "Loading portfolio data...",
+      "totalLabel": "Total portfolio:",
+      "dailyYieldLabel": "Daily yield:",
+      "dailyYieldRelativeLabel": "Daily yield relative:",
+      "moneyEmpty": "No money balances returned.",
+      "positionsTitle_one": "Positions",
+      "positionsTitle_other": "Positions",
+      "positionsEmpty": "No positions returned.",
+      "empty": "No portfolio data loaded yet.",
+      "actionResult": "Action completed: {{action}}.",
+      "operationDate": "Date",
+      "operationType": "Type",
+      "operationState": "State",
+      "operationInstrument": "Instrument",
+      "operationQuantity": "Quantity",
+      "operationPrice": "Price",
+      "operationPayment": "Payment",
+      "operationCommission": "Commission",
+      "operationDescription": "Description",
+      "operationsLoading": "Loading operations history...",
+      "operationsEmpty": "No operations returned."
+    },
+    "overview": {
+      "noQuickActions": "No provider actions available for this profile.",
+      "summaryTitle": "Portfolio summary",
+      "summaryDescription": "Review account state, balances, and top positions.",
+      "balancesTitle": "Balances",
+      "tabs": {
+        "summary": "Summary",
+        "operations": "Operations",
+        "compare": "Compare",
+        "analytics": "Analytics"
+      }
+    },
+    "analytics": {
+      "title": "Portfolio analytics",
+      "description": "Track portfolio value and composition over time.",
+      "selectPrompt": "Select or create a portfolio profile to load analytics."
+    },
+    "actions": {
+      "title": "Actions",
+      "description": "Run provider actions for the selected profile.",
+      "selectPrompt": "Select a portfolio profile to run actions."
+    },
+    "operations": {
+      "title": "Operations history",
+      "description": "Review portfolio operations and load older entries.",
+      "pagination": {
+        "rowsPerPage": "Rows per page",
+        "previous": "Previous page",
+        "next": "Next page"
+      }
+    }
+  },
+  "tbankTest": {
+    "errors": {
+      "status": "Failed to load T-Bank integration status.",
+      "connect": "Failed to connect T-Bank account.",
+      "disconnect": "Failed to disconnect T-Bank account.",
+      "defaultAccount": "Failed to update default account."
+    },
+    "connect": {
+      "title": "T-Bank integration",
+      "description": "Save API token and account defaults for T-Bank features.",
+      "statusLabel": "Connection:",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "maskedToken": "Token: {{token}}",
+      "defaultAccountValue": "Default account: {{accountID}}",
+      "environmentLabel": "Environment",
+      "environmentSandbox": "Sandbox",
+      "environmentProduction": "Production",
+      "tokenLabel": "API token",
+      "tokenPlaceholder": "Paste T-Bank token",
+      "defaultAccountLabel": "Default account id (optional)",
+      "defaultAccountAuto": "Auto-pick first open account",
+      "connectButton": "Save and connect",
+      "saveDefaultButton": "Save default account",
+      "disconnectButton": "Disconnect",
+      "refreshButton": "Refresh status"
+    },
+    "loading": "Loading integration status..."
+  },
+  "common": {
+    "error": "Error",
+    "loading": "Loading...",
+    "articleUnavailable": "Article is not available for this language yet.",
+    "search": "Search",
+    "noResults": "No results.",
+    "hideBlocked": "Hide blocked"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to your account",
+      "keycloak": {
+        "description": "Sign in with your OIDC provider account.",
+        "submit": "Continue with OIDC",
+        "submitting": "Redirecting...",
+        "callbackError": "OIDC sign-in failed. Please try again.",
+        "configError": "OIDC sign-in is not configured.",
+        "profileNotReady": "Sign-in completed, but your profile is not available yet. Please try again."
+      }
+    },
+    "guard": {
+      "redirectingToAppTitle": "Redirecting to the app",
+      "redirectingToAppDescription": "You are already signed in.",
+      "redirectingToLoginTitle": "Redirecting to sign in",
+      "redirectingToLoginDescription": "This page requires authentication."
+    },
+    "logout": {
+      "title": "Signed out",
+      "description": "Your session has ended.",
+      "signIn": "Sign in"
+    }
+  },
+  "auditLogs": {
+    "actions": {
+      "user_created": "User created",
+      "user_deleted": "User deleted",
+      "user_updated": "User updated",
+      "user_blocked": "User blocked",
+      "user_unblocked": "User unblocked",
+      "user_login": "User login",
+      "user_logout": "User logout",
+      "login_verification_requested": "Login verification requested",
+      "login_verification_approved": "Login verification approved",
+      "login_verification_denied": "Login verification denied",
+      "telegram_connected": "Telegram connected",
+      "telegram_disconnected": "Telegram disconnected",
+      "telegram_2fa_updated": "Telegram 2FA updated",
+      "tbank_connected": "T-Bank connected",
+      "tbank_disconnected": "T-Bank disconnected",
+      "tbank_default_account_updated": "T-Bank default account updated",
+      "tbank_sandbox_pay_in": "T-Bank sandbox pay-in",
+      "tbank_sandbox_pay_out": "T-Bank sandbox pay-out",
+      "tbank_buy_order_created": "T-Bank buy order created",
+      "tbank_sell_order_created": "T-Bank sell order created",
+      "portfolio_profile_created": "Portfolio profile created",
+      "portfolio_profile_updated": "Portfolio profile updated",
+      "portfolio_profile_deleted": "Portfolio profile deleted",
+      "portfolio_action_executed": "Portfolio action executed",
+      "portfolio_rebalance_created": "Rebalance draft created",
+      "portfolio_rebalance_planning_failed": "Rebalance planning failed",
+      "portfolio_rebalance_deleted": "Rebalance draft deleted",
+      "portfolio_rebalance_queued": "Rebalance queued",
+      "portfolio_rebalance_finished": "Rebalance finished",
+      "rebalance_confirmation_sent": "Rebalance confirmation sent",
+      "rebalance_confirmation_approved": "Rebalance confirmation approved",
+      "rebalance_confirmation_denied": "Rebalance confirmation denied"
+    },
+    "entityTypes": {
+      "user": "User",
+      "system": "System",
+      "portfolio": "Portfolio",
+      "tbank": "T-Bank",
+      "telegram": "Telegram",
+      "rebalance": "Rebalance",
+      "auth": "Authentication"
+    },
+    "page": {
+      "title": "Audit logs",
+      "description": "Review system activity and inspect full event details.",
+      "notAuthorized": "You do not have permission to view audit logs."
+    },
+    "common": {
+      "notAvailableShort": "N/A"
+    },
+    "filters": {
+      "title": "Filters",
+      "showButton": "Show filters",
+      "hideButton": "Hide filters",
+      "clearButton": "Clear",
+      "applyButton": "Apply",
+      "action": "Action",
+      "entityType": "Entity type",
+      "entityId": "Entity ID",
+      "entityIdPlaceholder": "Enter entity ID",
+      "allActions": "All actions",
+      "allEntityTypes": "All entity types",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "user": {
+        "label": "Performed by",
+        "notSelected": "No user selected",
+        "selectButton": "Select user",
+        "clearButton": "Clear selected user",
+        "dialogTitle": "Select user",
+        "dialogDescription": "Choose a user from the list.",
+        "selected": "Selected: {{fullName}} ({{username}})"
+      }
+    },
+    "table": {
+      "searchPlaceholder": "Search audit logs...",
+      "exportButton": "Download JSON",
+      "viewDetails": "View details",
+      "columns": {
+        "action": "Action",
+        "entity": "Entity, ID",
+        "performedBy": "Performed by",
+        "timestamp": "Time"
+      }
+    },
+    "details": {
+      "title": "Event details",
+      "action": "Action",
+      "entity": "Entity and ID",
+      "performedBy": "Performed by",
+      "timestamp": "Timestamp",
+      "changes": "Changes",
+      "previous": "Previous",
+      "current": "Current",
+      "rawJson": "Details",
+      "rawData": "Raw data",
+      "noDetails": "No additional details are available for this event."
+    },
+    "userHistory": {
+      "title": "User history",
+      "searchPlaceholder": "Search user history..."
+    },
+    "userHistoryView": {
+      "title": "User history",
+      "description": "Review detailed audit events related to this user.",
+      "loading": "Loading...",
+      "notFoundTitle": "User not found",
+      "notFoundDescription": "The provided user ID does not exist.",
+      "backToUsers": "Back to users",
+      "back": "Back"
+    }
+  }
+}

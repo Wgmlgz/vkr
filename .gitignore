@@ -1,0 +1,14 @@
+# Local agent cache
+.foxy-jumpscare-path
+web/tmp/
+.foxy
+*.exe
+api/.env
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infra/terraform/**/.terraform.lock.hcl
+/.obsidian
+degree/.DS_Store
